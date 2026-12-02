@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11131a"><title>Projeto Kadme</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<main id="auth" class="lobby">
+ <section class="hero"><div class="brand-mark">✦</div><p class="eyebrow">SUA MESA. SUAS REGRAS.</p><h1>PROJETO <span>KADME</span></h1><p class="subtitle">Um ponto de encontro para suas aventuras.</p></section>
+ <section class="entry-card">
+  <div class="auth-tabs"><button id="showLogin" class="tab active">Entrar</button><button id="showRegister" class="tab">Criar conta</button></div>
+  <label for="authUsername">Nome de usuário</label><input id="authUsername" maxlength="20" autocomplete="username" placeholder="Seu usuário">
+  <label for="authPassword">Senha</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Mínimo de 8 caracteres">
+  <button id="authSubmit" class="primary">Entrar</button><p id="authError" class="error" role="alert"></p>
+ </section><p class="footer-note">Feito para mestres e jogadores.</p>
+</main>
+<main id="lobby" class="lobby hidden">
+ <section class="hero"><p class="eyebrow">BEM-VINDO À MESA</p><h1>PROJETO <span>KADME</span></h1><p class="subtitle">Conectado como <strong id="currentUser"></strong></p></section>
+ <section class="entry-card">
+  <button id="createRoom" class="primary">＋ Criar uma sala</button><div class="separator"><span>ou entre com um código</span></div>
+  <div class="join-row"><input id="roomCode" inputmode="numeric" maxlength="4" placeholder="Ex.: 1836"><button id="joinRoom" class="secondary">Entrar</button></div>
+  <p id="lobbyError" class="error" role="alert"></p>
+  <div class="account-actions"><button id="openHistory" class="text-button">Meu histórico de dados</button><button id="logout" class="text-button">Sair da conta</button></div>
+ </section>
+ <section class="entry-card spotify-card"><div class="spotify-head"><strong>♫ Spotify</strong><span id="spotifyStatus" class="muted">Não conectado</span></div><p class="hint">Conecte sua conta para consultar e controlar a reprodução em um dispositivo Spotify ativo.</p><button id="spotifyConnect" class="secondary full">Conectar Spotify</button><div id="spotifyControls" class="spotify-controls hidden"><div id="spotifyTrack">Nenhuma faixa identificada</div><div class="spotify-buttons"><button data-spotify="previous">⏮</button><button data-spotify="play">▶</button><button data-spotify="pause">Ⅱ</button><button data-spotify="next">⏭</button><button id="spotifyDisconnect">Desconectar</button></div><button id="spotifyRefresh" class="text-button">Atualizar faixa</button></div><label for="spotifyEmbedUrl">Ou incorporar playlist/álbum público</label><div class="join-row"><input id="spotifyEmbedUrl" placeholder="Link de playlist do Spotify"><button id="loadSpotifyEmbed" class="secondary">Abrir</button></div><div id="spotifyEmbed" class="spotify-embed"></div></section>
+ <section class="library-section">
+  <div class="library-header"><div><p class="eyebrow">REGRAS DA COMUNIDADE</p><h2>Biblioteca Kadme</h2><p class="subtitle">Descubra sistemas de RPG criados pelos usuários ou publique o seu.</p></div><button id="newSystem" class="primary">＋ Adicionar sistema</button></div>
+  <div class="library-search"><input id="systemSearch" placeholder="Buscar por nome, resumo ou descrição..."><button id="searchSystems" class="secondary">Buscar</button></div>
+  <div id="systemsGrid" class="systems-grid"><p class="hint">Carregando sistemas...</p></div>
+ </section>
+</main>
+<div id="systemCreateModal" class="modal hidden"><div class="modal-card system-form-card"><div class="modal-title"><h2>Publicar sistema</h2><button id="closeSystemCreate">✕</button></div><p class="hint">Qualquer conta pode compartilhar um sistema com a comunidade Kadme. Preencha os campos para publicar.</p>
+ <form id="systemForm" class="system-form">
+  <label for="systemName">Nome do sistema *</label><input id="systemName" maxlength="60" required placeholder="Ex.: Crônicas do Éter">
+  <label for="systemTagline">Resumo curto</label><input id="systemTagline" maxlength="100" placeholder="Uma frase para apresentar seu RPG">
+  <label for="systemDescription">Descrição *</label><textarea id="systemDescription" minlength="20" maxlength="1200" rows="3" required placeholder="Tema, proposta, ambientação e estilo de jogo (mínimo 20 caracteres)."></textarea>
+  <label for="systemAttributes">Atributos principais</label><input id="systemAttributes" maxlength="500" placeholder="Ex.: Força, Agilidade, Intelecto, Presença">
+  <small class="hint">Separe os atributos por vírgula. Até 30 atributos.</small>
+  <label for="systemRules">Regras do sistema *</label><textarea id="systemRules" minlength="20" maxlength="12000" rows="8" required placeholder="Explique como funciona a criação de personagens, testes, combate, progressão etc. (mínimo 20 caracteres)."></textarea>
+  <p id="systemFormError" class="error" role="alert"></p><button class="primary" type="submit">Publicar na Biblioteca</button>
+ </form>
+ </div></div>
+<div id="systemDetailModal" class="modal hidden"><div class="modal-card system-detail-card"><div class="modal-title"><h2 id="systemDetailName">Sistema</h2><button id="closeSystemDetail">✕</button></div><div id="systemDetailContent"></div></div></div>
+<div id="historyModal" class="modal hidden"><div class="modal-card"><div class="modal-title"><h2>Meu histórico de dados</h2><button id="closeHistory">✕</button></div><div id="personalHistory" class="personal-history"></div></div></div>
+<main id="room" class="room hidden">
+ <header class="topbar"><a class="wordmark" href="/">✦ PROJETO KADME</a><div class="room-code">SALA <strong id="roomCodeLabel">----</strong><button id="copyCode">▢</button></div><button id="leaveRoom" class="text-button">Sair da sala</button></header>
+ <div class="workspace">
+  <aside class="sidebar"><div class="panel-heading"><span>PARTICIPANTES</span><span id="participantCount" class="count">0</span></div><ul id="participants" class="participants"></ul><div class="voice-status"><span class="live-dot"></span><div><strong>Áudio da sala</strong><small id="voiceStatus">Desconectado</small></div></div><div class="voice-controls"><button id="joinVoice" class="primary small">Ativar microfone</button><button id="muteVoice" class="secondary small" disabled>Silenciar</button></div><p class="hint">A voz exige HTTPS em hospedagem pública. Para redes restritivas, configure TURN.</p></aside>
+  <section class="main-panel"><div class="section-title"><div><p class="eyebrow">COMUNICAÇÃO</p><h2>Chat da mesa</h2></div><span class="online-label">● AO VIVO</span></div><div id="chatMessages" class="chat-messages" aria-live="polite"></div><form id="chatForm" class="composer"><input id="chatInput" maxlength="1000" placeholder="Escreva uma mensagem..." autocomplete="off"><button class="send-button">➤</button></form></section>
+  <aside class="dice-panel"><div class="section-title"><div><p class="eyebrow">FERRAMENTAS</p><h2>Rolador</h2></div></div>
+   <div class="dice-card"><p class="muted">DADOS CLÁSSICOS</p><div class="dice-grid"><button class="die" data-sides="4">D<span>4</span></button><button class="die" data-sides="6">D<span>6</span></button><button class="die" data-sides="8">D<span>8</span></button><button class="die" data-sides="10">D<span>10</span></button><button class="die" data-sides="12">D<span>12</span></button><button class="die" data-sides="20">D<span>20</span></button><button class="die" data-sides="100">D<span>100</span></button></div>
+    <div class="custom-dice"><label for="customSides">Dado personalizado</label><div class="custom-row"><span>D</span><input id="customSides" type="number" min="2" max="100000" value="5"><button id="rollCustom" class="secondary">Rolar</button></div></div>
+    <div class="quantity-row"><label for="diceCount">Quantidade</label><input id="diceCount" type="number" min="1" max="20" value="1"></div>
+    <div class="buff-settings"><label for="buffType">Buff de dado</label><select id="buffType"><option value="normal">Normal</option><option value="advantage">Vantagem (2 resultados, maior)</option><option value="disadvantage">Desvantagem (2 resultados, menor)</option></select><label for="diceModifier">Modificador (+/-)</label><input id="diceModifier" type="number" min="-100000" max="100000" value="0"></div>
+    <div id="lastRoll" class="last-roll"><span>ÚLTIMA ROLAGEM</span><strong>—</strong></div>
+   </div><div class="history-heading"><span>HISTÓRICO DA SALA</span><button id="clearRolls" class="text-button">Limpar visualização</button></div><div id="rollHistory" class="roll-history"></div>
+  </aside>
+ </div>
+</main><div id="toast" class="toast" role="status"></div>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script></body></html>
